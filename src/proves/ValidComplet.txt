@@ -1,0 +1,76 @@
+def main() {
+    int x = 10 - 3;
+    bool y = true;
+    const char z = 'A';
+    str text = "Hola, món!";
+    int[] llista = [1, 2, 3, 4, 5];
+    int[] buida = [];
+    int[][] matriu = [[1, 2], [3, 4], [5, 6]];
+    int[][][] cub = [[[1, 2], []], [[3]]];
+
+    if x > 5 {
+        print("Introdueix un enter: ");
+        int s = readInt();
+        println("Has escrit: ", s);
+    } else {
+        println("x no és major que 5");
+    }
+
+    int s = 0;
+    while y == true || s == 40 {
+        println("Dins del bucle iteratiu");
+        s++;
+        if s >= 3 {
+            y = false;
+        }
+    }
+
+    for int j in llista {
+        println("Element: ", j);
+    }
+    llista.append(6);
+    llista[2] = 10;
+    matriu[1][1] = 20;
+    matriu.append([7, 8]);
+    cub[0][0].append(9);
+    println("Mida de la llista: ", llista.len());
+    println("Mida de la primera fila: ", matriu[0].len());
+
+    int r = helper(3, 4);
+    println("Resultat de helper: ", r);
+    println("Factorial de 5: ", factorial(5));
+    afegeixDoble(llista, 7);
+
+    x -= 1;
+    x--;
+    if r != 0 && !y {
+        println("Residu: ", r % 3, " Quocient: ", r / 3);
+    }
+    println("Constant: ", z, " ", text);
+    println("Ell va dir \"hola\"\tfi");
+}
+
+def int helper(int a, int b) {
+    int sum = a + b;
+    sum++;
+    sum += b;
+    sum -= 1;
+    if sum > 20 && sum < 30 {
+        println("La suma és entre 20 i 30");
+    } else {
+        println("La suma no pertany a l'interval (20, 30)");
+    }
+    return sum;
+}
+
+def int factorial(int n) {
+    if n <= 1 {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+def afegeixDoble(int[] l, int v) {
+    l.append(v);
+    l.append(v * 2);
+}

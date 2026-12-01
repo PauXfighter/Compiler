@@ -45,12 +45,12 @@ Aquest document recull de manera breu les intervencions d'eines d'IA generativa 
 ## Sessió 4: Desenvolupament de l'Anàlisi Sintàctic amb Java CUP (Passos 4.1 a 4.6)
 - **Data:** 24/11/2026 - 25/11/2026
 - **Tasca realitzada:**
-  - Definició de la taula de precedències i associativitats d'operadors a `src/main/cup/Parser.cup` (Pas 4.1), resolent el conflicte del *dangling-else* i el menys unari amb el terminal fictici `UMINUS`.
+  - Definició de la taula de precedències i associativitats d'operadors a `src/main/cup/Parser.cup` (Pas 4.1), incloent el terminal fictici `UMINUS` per al menys unari. (Posteriorment es van eliminar les directives redundants `IF`/`ELSE` en confirmar que els blocs amb `{}` obligatoris eliminen el *dangling-else* per disseny).
   - Resolució de l'error d'ordenació a CUP en què els símbols `non terminal` s'han de declarar estrictament abans de les seccions `precedence`.
   - Disseny de l'estructura general del programa i dels subprogrames (Pas 4.2): procediments (`def nom(...)`), funcions (`def tipus nom(...)`), mètode principal `def main()`, paràmetres formals i sistema de tipus recursiu (`int`, `bool`, `char`, `str`, `tipus[]`, `tipus[][]`).
   - Integració de la gestió d'errors sintàctics sobrecarregant `syntax_error` i `unrecovered_syntax_error` a la secció `parser code` per connectar amb `GestorErrors` sense interrompre l'anàlisi de forma no controlada.
   - Implementació de les declaracions de variables (`int x;`, `int x = expr;`), constants amb inicialitzador obligatori (`const char z = 'A';`) i suport recursiu per a llistes i matrius literals (`[]`, `[1, 2]`, `[[1, 2], [3, 4]]`) juntament amb la jerarquia bàsica d'expressions (Pas 4.3).
-  - Implementació de les sentències i estructures de control (Pas 4.4): assignacions simples i compostes (`=`, `+=`, `-=`), pre/post-increments i decrements (`++`, `--`), estructures condicionals (`if-else` amb resolució de dangling-else via `%prec IF`), bucles (`while`, `for-in`), crides a subprogrames, operacions `append` de llistes, instruccions d'E/S (`print`, `println`) i sentències de retorn (`return;`, `return expr;`).
+  - Implementació de les sentències i estructures de control (Pas 4.4): assignacions simples i compostes (`=`, `+=`, `-=`), pre/post-increments i decrements (`++`, `--`), estructures condicionals (`if-else` amb blocs `{}` obligatoris), bucles (`while`, `for-in`), crides a subprogrames, operacions `append` de llistes, instruccions d'E/S (`print`, `println`) i sentències de retorn (`return;`, `return expr;`).
   - Completitud de la jerarquia d'expressions (Pas 4.5): accés indexat a elements de llistes i matrius (`llista[i]`, `matriu[i][j]`) i mètode de longitud (`llista.len()`, `matriu[0].len()`).
   - Connexió del `parser` dins `Compilador.java` (Pas 4.6) en dues passades coordinades (lèxica i sintàctica) sense duplicar errors lèxics, i incorporació de regles de recuperació d'errors sintàctics (`error bloc` a `subprograma` i `error SEMI` a `sentencia`) mantenint 0 conflictes LALR(1).
   - Validació satisfactòria tant amb casos amb múltiples errors sintàctics (`Example.txt`) com amb el programa complet de referència del document de disseny (0 errors lèxics i 0 errors sintàctics).
@@ -59,3 +59,20 @@ Aquest document recull de manera breu les intervencions d'eines d'IA generativa 
   - Explicació teòrica detallada del funcionament de `parser code`, del pas de paràmetres al constructor, de la recuperació d'errors en CUP i de la captura d'errors per coordenades de línia i columna.
   - Diagnòstic del conflicte de versions de Java en execució (`UnsupportedClassVersionError` entre Java 8 i JDK 25).
   - El codi ha estat integrat i validat directament pels alumnes a partir de les propostes i explicacions guiades.
+
+---
+
+## Sessió 5: Disseny, construcció de l'AST, Taula de Símbols i Anàlisi Semàntic (Passos 5.1 a 5.10)
+- **Data:** 01/12/2026
+- **Tasca realitzada:**
+  - Verificació empírica amb CUP i neteja de les directives redundants `IF`/`ELSE` i `%prec IF` a `Parser.cup`.
+  - Creació del paquet `compilador.ast` amb el model de tipus i la classe base de l'AST (Pas 5.1): `TipusBase.java`, `TipusDada.java` (amb suport genèric per a llistes i matrius d'$N$ dimensions) i `NodeAST.java`.
+  - Creació dels nodes d'expressions de l'AST (Passos 5.2 i 5.3): `ExpressioNode.java`, `LiteralNode.java`, `LiteralLlistaNode.java`, `AccesVariableNode.java`, `OperacioBinariaNode.java`, `OperacioUnariaNode.java`, `CridaFuncioNode.java`, `LenNode.java` i `LecturaNode.java`.
+  - Creació dels nodes d'estructura del programa i sentències (Passos 5.4 a 5.6): `SentenciaNode.java`, `BlocNode.java`, `ParametreNode.java`, `SubprogramaNode.java`, `ProgramaNode.java`, `DeclaracioNode.java`, `AssignacioNode.java`, `IncrementDecrementNode.java`, `RetornNode.java`, `CondicionalNode.java`, `WhileNode.java`, `ForInNode.java`, `CridaSentenciaNode.java`, `AppendNode.java` i `PrintNode.java`.
+  - Incorporació dels tipus de retorn als no terminals i de les accions semàntiques `{: RESULT = ...; :}` a `src/main/cup/Parser.cup` per construir automàticament l'AST complet (`ProgramaNode`) amb coordenades exactes de línia i columna (Pas 5.7).
+  - Creació d'`ExportadorAST.java` i integració a `Compilador.java` (Pas 5.8) per generar la imatge vectorial de l'arbre sintàctic (`.ast.svg`, autocontinguda i codificada per colors) i el fitxer Graphviz (`.ast.dot`).
+  - Creació del paquet `compilador.semantic` amb la Taula de Símbols (Pas 5.9): `SimbolVariable.java`, `SimbolSubprograma.java`, `Ambit.java` i `TaulaSimbols.java` (pila d'àmbits per prohibir l'ombrat, registre global de subprogrames i històric de variables amb exportació a `.taules.txt`).
+  - Implementació d'`AnalitzadorSemantic.java` en dues passades sobre l'AST (Pas 5.10): registre previ de signatures per a crides avançades i recursivitat, validació de `def main()`, prohibició d'ombrat (*shadowing*), paràmetres al mateix àmbit del cos, constants immutables, comprovació de tipus $N$-dimensionals, literal buit `[]` contextual i anàlisi exhaustiva de camins de `return`.
+- **Abast de la intervenció de la IA:**
+  - Disseny incremental de la jerarquia completa de tipus i nodes de l'AST, accions de construcció a Java CUP (mantenint 0 conflictes LALR(1)), exportador SVG/DOT, Taula de Símbols i Analitzador Semàntic.
+  - El codi ha estat creat, integrat i verificat directament pels alumnes.

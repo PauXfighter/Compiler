@@ -11,6 +11,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
+import compilador.ast.ExportadorAST;
+import compilador.ast.NodeAST;
+import compilador.ast.ProgramaNode;
+import compilador.semantic.AnalitzadorSemantic;
 import java_cup.runtime.Symbol;
 
 /*
@@ -41,15 +45,19 @@ public class Compilador {
         if (puntIndex > 0) {
             nomBase = nomBase.substring(0, puntIndex);
         }
-
+        // Definim els noms dels fitxers de sortida
         String fitxerSortidaTokens = nomBase + ".tokens.txt";
+        String fitxerSortidaAstSvg = nomBase + ".ast.svg";
+        String fitxerSortidaAstDot = nomBase + ".ast.dot";
         String fitxerSortidaErrors = nomBase + ".errors.txt";
+        String fitxerSortidaTaules = nomBase + ".taules.txt";
 
         GestorErrors gestorErrors = new GestorErrors();
         List<String> registreTokens = new ArrayList<>();
 
         try {
-            // --- FASE 1: Anàlisi Lèxic ---
+
+// ------------------------------------- Anàlisi Lèxic ---------------------------------------------------
             try (BufferedReader readerLexic = new BufferedReader(
                     new InputStreamReader(new FileInputStream(fitxerEntrada), StandardCharsets.UTF_8))) {
 
@@ -87,7 +95,11 @@ public class Compilador {
                 System.out.println("Fitxer de tókens generat amb èxit: " + fitxerSortidaTokens);
             }
 
-            // --- FASE 2: Anàlisi Sintàctic ---
+// ----------------------------- Anàlisi Sintàctic i i construcció de l'AST -------------------------------
+            // Reiniciem el comptador de nodes AST abans de l'anàlisi sintàctica
+            ProgramaNode ast = null;
+            NodeAST.reiniciarComptador();
+
             try (BufferedReader readerSintactic = new BufferedReader(
                     new InputStreamReader(new FileInputStream(fitxerEntrada), StandardCharsets.UTF_8))) {
 
@@ -96,11 +108,33 @@ public class Compilador {
                 parser p = new parser(lexerSintactic, gestorErrors);
 
                 System.out.println("\n=== Iniciant l'Anàlisi Sintàctic ===");
-                p.parse();
+                Symbol resultatParse = p.parse();
+                if (resultatParse != null && resultatParse.value instanceof ProgramaNode) {
+                    ast = (ProgramaNode) resultatParse.value;
+                }
                 System.out.println("=== Fi de l'Anàlisi Sintàctic ===");
             }
 
-            // --- Gestió i generació del fitxer d'errors ---
+            // Exportació de la imatge de l'arbre sintàctic
+            if (ast != null) {
+                ExportadorAST.exportarSVG(ast, fitxerSortidaAstSvg);
+                ExportadorAST.exportarDOT(ast, fitxerSortidaAstDot);
+                System.out.println("Imatge de l'arbre sintàctic generada: " + fitxerSortidaAstSvg);
+                System.out.println("Fitxer Graphviz DOT generat: " + fitxerSortidaAstDot);
+            }
+
+            if (ast != null && !gestorErrors.teErrors()) {
+                System.out.println("\n=== Iniciant l'Anàlisi Semàntic ===");
+                AnalitzadorSemantic semantic = new AnalitzadorSemantic(gestorErrors);
+                semantic.analitzar(ast);
+                semantic.getTaulaSimbols().exportarTaules(fitxerSortidaTaules);
+                System.out.println("=== Fi de l'Anàlisi Semàntic ===");
+                System.out.println("Taula de símbols generada: " + fitxerSortidaTaules);
+            } else if (gestorErrors.teErrors()) {
+                System.out.println("\nS'omet l'anàlisi semàntic perquè s'han detectat errors lèxics o sintàctics previs.");
+            }
+
+// ----------------------------- Gestió i generació del fitxer d'errors -----------------------------------
             if (gestorErrors.teErrors()) {
                 System.err.println("\nS'han detectat " + gestorErrors.numErrors() + " error(s) de compilació:");
                 gestorErrors.imprimirErrors();

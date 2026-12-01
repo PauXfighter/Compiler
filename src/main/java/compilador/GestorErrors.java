@@ -52,12 +52,7 @@ public class GestorErrors {
         }
     }
 
-    /**
-     * Genera el document amb els errors detectats si n'hi ha.
-     *
-     * @param rutaFitxer Ruta del fitxer de sortida.
-     * @throws IOException Si falla l'escriptura.
-     */
+    // Genera el document amb els errors detectats si n'hi ha
     public void generarFitxerErrors(String rutaFitxer) throws IOException {
         if (!teErrors()) {
             return;

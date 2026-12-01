@@ -1,0 +1,26 @@
+def main() {
+    const int c = 5;
+    c = 10;
+    int x = true;
+    if x {
+        int x = 2;
+    }
+    println([]);
+    int[] l = [1, "dos"];
+    l.append("tres");
+    for str s in l {
+        println(s);
+    }
+    int r = proc();
+}
+
+def int senseRetorn(int a) {
+    int a = 3;
+    if a > 0 {
+        return 1;
+    }
+}
+
+def proc() {
+    return 42;
+}
