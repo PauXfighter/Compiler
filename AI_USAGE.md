@@ -62,7 +62,7 @@ Aquest document recull de manera breu les intervencions d'eines d'IA generativa 
 
 ---
 
-## Sessió 5: Disseny, construcció de l'AST, Taula de Símbols i Anàlisi Semàntic (Passos 5.1 a 5.10)
+## Sessió 5: Disseny, construcció de l'AST, Taula de Símbols i Anàlisi Semàntic (Passos 5.1 a 5.11)
 - **Data:** 01/12/2026
 - **Tasca realitzada:**
   - Verificació empírica amb CUP i neteja de les directives redundants `IF`/`ELSE` i `%prec IF` a `Parser.cup`.
@@ -73,6 +73,7 @@ Aquest document recull de manera breu les intervencions d'eines d'IA generativa 
   - Creació d'`ExportadorAST.java` i integració a `Compilador.java` (Pas 5.8) per generar la imatge vectorial de l'arbre sintàctic (`.ast.svg`, autocontinguda i codificada per colors) i el fitxer Graphviz (`.ast.dot`).
   - Creació del paquet `compilador.semantic` amb la Taula de Símbols (Pas 5.9): `SimbolVariable.java`, `SimbolSubprograma.java`, `Ambit.java` i `TaulaSimbols.java` (pila d'àmbits per prohibir l'ombrat, registre global de subprogrames i històric de variables amb exportació a `.taules.txt`).
   - Implementació d'`AnalitzadorSemantic.java` en dues passades sobre l'AST (Pas 5.10): registre previ de signatures per a crides avançades i recursivitat, validació de `def main()`, prohibició d'ombrat (*shadowing*), paràmetres al mateix àmbit del cos, constants immutables, comprovació de tipus $N$-dimensionals, literal buit `[]` contextual i anàlisi exhaustiva de camins de `return`.
+  - Integració completa del *front-end* a `Compilador.java` i validació experimental (Pas 5.11) amb `proves/ValidComplet.txt` (0 errors, generació de `.tokens.txt`, `.ast.svg`, `.ast.dot` i `.taules.txt`) i `proves/ErrorsSemantics.txt` (detecció precisa dels 12 errors semàntics tipificats sense errors en cascada).
 - **Abast de la intervenció de la IA:**
   - Disseny incremental de la jerarquia completa de tipus i nodes de l'AST, accions de construcció a Java CUP (mantenint 0 conflictes LALR(1)), exportador SVG/DOT, Taula de Símbols i Analitzador Semàntic.
-  - El codi ha estat creat, integrat i verificat directament pels alumnes.
+  - Revisió dels resultats de prova i diagnòstic d'errors puntuals de compilació. El codi ha estat creat, integrat i verificat directament pels alumnes.
