@@ -1,0 +1,12 @@
+[Línia 3, Columna 7] Error Semàntic: No es pot modificar la constant 'c'.
+[Línia 4, Columna 9] Error Semàntic: Incompatibilitat de tipus a la declaració de 'x': s'esperava 'int', però s'ha trobat 'bool'.
+[Línia 5, Columna 8] Error Semàntic: La condició d'un 'if' ha de ser de tipus 'bool' (trobat: 'int').
+[Línia 6, Columna 13] Error Semàntic: No es permet fer ombrat (shadowing) de la variable 'x' declarada a un bloc exterior (línia 4).
+[Línia 8, Columna 13] Error Semàntic: El literal de llista buida '[]' només és vàlid quan el context determina el seu tipus.
+[Línia 9, Columna 23] Error Semàntic: Tots els elements d'una llista han de ser del mateix tipus (s'esperava 'int', trobat 'str').
+[Línia 10, Columna 19] Error Semàntic: Element incompatible a 'append': s'esperava 'int', trobat 'str'.
+[Línia 11, Columna 5] Error Semàntic: La variable de control 's' és de tipus 'str', però els elements de la llista són de tipus 'int'.
+[Línia 14, Columna 13] Error Semàntic: El procediment 'proc' no retorna cap valor i no es pot utilitzar en una expressió.
+[Línia 18, Columna 9] Error Semàntic: L'identificador 'a' ja està declarat com a paràmetre (línia 17).
+[Línia 17, Columna 1] Error Semàntic: La funció 'senseRetorn' no garanteix una sentència 'return' en tots els camins d'execució.
+[Línia 25, Columna 5] Error Semàntic: El procediment 'proc' no pot retornar cap valor.

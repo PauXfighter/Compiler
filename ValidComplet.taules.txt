@@ -1,0 +1,25 @@
+=== TAULA DE SUBPROGRAMES (PROCEDIMENTS I FUNCIONS) ===
+PROC  | main             | retorn=void       | params=[] | L1:C1
+FUNC  | helper           | retorn=int        | params=[int, int] | L53:C1
+FUNC  | factorial        | retorn=int        | params=[int] | L66:C1
+PROC  | afegeixDoble     | retorn=void       | params=[int[], int] | L73:C1
+
+=== TAULA DE VARIABLES, CONSTANTS I PARÀMETRES ===
+v0 | x            | int        | VAR    | sub=main           | nivell=0 | mida=4B | L2:C9
+v1 | y            | bool       | VAR    | sub=main           | nivell=0 | mida=1B | L3:C10
+v2 | z            | char       | CONST  | sub=main           | nivell=0 | mida=1B | L4:C5
+v3 | text         | str        | VAR    | sub=main           | nivell=0 | mida=4B | L5:C9
+v4 | llista       | int[]      | VAR    | sub=main           | nivell=0 | mida=4B | L6:C11
+v5 | buida        | int[]      | VAR    | sub=main           | nivell=0 | mida=4B | L7:C11
+v6 | matriu       | int[][]    | VAR    | sub=main           | nivell=0 | mida=4B | L8:C13
+v7 | cub          | int[][][]  | VAR    | sub=main           | nivell=0 | mida=4B | L9:C15
+v8 | s            | int        | VAR    | sub=main           | nivell=1 | mida=4B | L13:C13
+v9 | s            | int        | VAR    | sub=main           | nivell=0 | mida=4B | L19:C9
+v10 | j            | int        | VAR    | sub=main           | nivell=1 | mida=4B | L28:C5
+v11 | r            | int        | VAR    | sub=main           | nivell=0 | mida=4B | L39:C9
+v12 | a            | int        | PARAM  | sub=helper         | nivell=0 | mida=4B | L53:C20
+v13 | b            | int        | PARAM  | sub=helper         | nivell=0 | mida=4B | L53:C27
+v14 | sum          | int        | VAR    | sub=helper         | nivell=0 | mida=4B | L54:C9
+v15 | n            | int        | PARAM  | sub=factorial      | nivell=0 | mida=4B | L66:C23
+v16 | l            | int[]      | PARAM  | sub=afegeixDoble   | nivell=0 | mida=4B | L73:C24
+v17 | v            | int        | PARAM  | sub=afegeixDoble   | nivell=0 | mida=4B | L73:C31

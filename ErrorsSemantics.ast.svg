@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2528" height="578" viewBox="0 0 2528 578">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <style>
+    .node-text { font-family: Consolas, 'Courier New', monospace; font-size: 12px; fill: #0f172a; text-anchor: middle; dominant-baseline: central; }
+    .edge { stroke: #94a3b8; stroke-width: 1.5; fill: none; }
+  </style>
+  <path class="edge" d="M 1264.0 62.0 C 1264.0 83.0, 876.2 83.0, 876.2 104.0"/>
+  <path class="edge" d="M 876.2 136.0 C 876.2 157.0, 876.2 157.0, 876.2 178.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 87.6 231.0, 87.6 252.0"/>
+  <path class="edge" d="M 87.6 284.0 C 87.6 305.0, 87.6 305.0, 87.6 326.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 264.2 231.0, 264.2 252.0"/>
+  <path class="edge" d="M 264.2 284.0 C 264.2 305.0, 209.2 305.0, 209.2 326.0"/>
+  <path class="edge" d="M 264.2 284.0 C 264.2 305.0, 319.2 305.0, 319.2 326.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 437.0 231.0, 437.0 252.0"/>
+  <path class="edge" d="M 437.0 284.0 C 437.0 305.0, 437.0 305.0, 437.0 326.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 629.0 231.0, 629.0 252.0"/>
+  <path class="edge" d="M 629.0 284.0 C 629.0 305.0, 554.8 305.0, 554.8 326.0"/>
+  <path class="edge" d="M 629.0 284.0 C 629.0 305.0, 684.0 305.0, 684.0 326.0"/>
+  <path class="edge" d="M 684.0 358.0 C 684.0 379.0, 684.0 379.0, 684.0 400.0"/>
+  <path class="edge" d="M 684.0 432.0 C 684.0 453.0, 684.0 453.0, 684.0 474.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 813.4 231.0, 813.4 252.0"/>
+  <path class="edge" d="M 813.4 284.0 C 813.4 305.0, 813.4 305.0, 813.4 326.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 982.6 231.0, 982.6 252.0"/>
+  <path class="edge" d="M 982.6 284.0 C 982.6 305.0, 982.6 305.0, 982.6 326.0"/>
+  <path class="edge" d="M 982.6 358.0 C 982.6 379.0, 923.6 379.0, 923.6 400.0"/>
+  <path class="edge" d="M 982.6 358.0 C 982.6 379.0, 1037.6 379.0, 1037.6 400.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 1214.4 231.0, 1214.4 252.0"/>
+  <path class="edge" d="M 1214.4 284.0 C 1214.4 305.0, 1151.6 305.0, 1151.6 326.0"/>
+  <path class="edge" d="M 1214.4 284.0 C 1214.4 305.0, 1269.4 305.0, 1269.4 326.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 1461.4 231.0, 1461.4 252.0"/>
+  <path class="edge" d="M 1461.4 284.0 C 1461.4 305.0, 1387.2 305.0, 1387.2 326.0"/>
+  <path class="edge" d="M 1461.4 284.0 C 1461.4 305.0, 1516.4 305.0, 1516.4 326.0"/>
+  <path class="edge" d="M 1516.4 358.0 C 1516.4 379.0, 1516.4 379.0, 1516.4 400.0"/>
+  <path class="edge" d="M 1516.4 432.0 C 1516.4 453.0, 1516.4 453.0, 1516.4 474.0"/>
+  <path class="edge" d="M 876.2 210.0 C 876.2 231.0, 1661.0 231.0, 1661.0 252.0"/>
+  <path class="edge" d="M 1661.0 284.0 C 1661.0 305.0, 1661.0 305.0, 1661.0 326.0"/>
+  <path class="edge" d="M 1264.0 62.0 C 1264.0 83.0, 2045.0 83.0, 2045.0 104.0"/>
+  <path class="edge" d="M 2045.0 136.0 C 2045.0 157.0, 1798.0 157.0, 1798.0 178.0"/>
+  <path class="edge" d="M 2045.0 136.0 C 2045.0 157.0, 2111.6 157.0, 2111.6 178.0"/>
+  <path class="edge" d="M 2111.6 210.0 C 2111.6 231.0, 1927.4 231.0, 1927.4 252.0"/>
+  <path class="edge" d="M 1927.4 284.0 C 1927.4 305.0, 1927.4 305.0, 1927.4 326.0"/>
+  <path class="edge" d="M 2111.6 210.0 C 2111.6 231.0, 2174.4 231.0, 2174.4 252.0"/>
+  <path class="edge" d="M 2174.4 284.0 C 2174.4 305.0, 2100.2 305.0, 2100.2 326.0"/>
+  <path class="edge" d="M 2100.2 358.0 C 2100.2 379.0, 2045.2 379.0, 2045.2 400.0"/>
+  <path class="edge" d="M 2100.2 358.0 C 2100.2 379.0, 2155.2 379.0, 2155.2 400.0"/>
+  <path class="edge" d="M 2174.4 284.0 C 2174.4 305.0, 2284.4 305.0, 2284.4 326.0"/>
+  <path class="edge" d="M 2284.4 358.0 C 2284.4 379.0, 2284.4 379.0, 2284.4 400.0"/>
+  <path class="edge" d="M 2284.4 432.0 C 2284.4 453.0, 2284.4 453.0, 2284.4 474.0"/>
+  <path class="edge" d="M 1264.0 62.0 C 1264.0 83.0, 2432.8 83.0, 2432.8 104.0"/>
+  <path class="edge" d="M 2432.8 136.0 C 2432.8 157.0, 2432.8 157.0, 2432.8 178.0"/>
+  <path class="edge" d="M 2432.8 210.0 C 2432.8 231.0, 2432.8 231.0, 2432.8 252.0"/>
+  <path class="edge" d="M 2432.8 284.0 C 2432.8 305.0, 2432.8 305.0, 2432.8 326.0"/>
+  <rect x="1218.0" y="30.0" width="92.0" height="32.0" rx="6" ry="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1264.0" y="46.0" class="node-text">PROGRAMA</text>
+  <rect x="826.2" y="104.0" width="100.0" height="32.0" rx="6" ry="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="876.2" y="120.0" class="node-text">PROC: main</text>
+  <rect x="811.0" y="178.0" width="130.4" height="32.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="876.2" y="194.0" class="node-text">BLOC (9 sent.)</text>
+  <rect x="30.0" y="252.0" width="115.2" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="87.6" y="268.0" class="node-text">CONST: int c</text>
+  <rect x="41.6" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="87.6" y="342.0" class="node-text">INT(5)</text>
+  <rect x="218.0" y="252.0" width="92.4" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="264.2" y="268.0" class="node-text">ASSIGN(=)</text>
+  <rect x="163.2" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="209.2" y="342.0" class="node-text">VAR: c</text>
+  <rect x="273.2" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="319.2" y="342.0" class="node-text">INT(10)</text>
+  <rect x="383.2" y="252.0" width="107.6" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="437.0" y="268.0" class="node-text">DECL: int x</text>
+  <rect x="387.0" y="326.0" width="100.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="437.0" y="342.0" class="node-text">BOOL(true)</text>
+  <rect x="583.0" y="252.0" width="92.0" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="629.0" y="268.0" class="node-text">IF</text>
+  <rect x="508.8" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="554.8" y="342.0" class="node-text">VAR: x</text>
+  <rect x="618.8" y="326.0" width="130.4" height="32.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="684.0" y="342.0" class="node-text">BLOC (1 sent.)</text>
+  <rect x="630.2" y="400.0" width="107.6" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="684.0" y="416.0" class="node-text">DECL: int x</text>
+  <rect x="638.0" y="474.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="684.0" y="490.0" class="node-text">INT(2)</text>
+  <rect x="767.4" y="252.0" width="92.0" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="813.4" y="268.0" class="node-text">PRINTLN</text>
+  <rect x="767.2" y="326.0" width="92.4" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="813.4" y="342.0" class="node-text">LLISTA []</text>
+  <rect x="921.2" y="252.0" width="122.8" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="982.6" y="268.0" class="node-text">DECL: int[] l</text>
+  <rect x="909.8" y="326.0" width="145.6" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="982.6" y="342.0" class="node-text">LLISTA (2 elems)</text>
+  <rect x="877.6" y="400.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="923.6" y="416.0" class="node-text">INT(1)</text>
+  <rect x="987.6" y="400.0" width="100.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1037.6" y="416.0" class="node-text">STR(&quot;dos&quot;)</text>
+  <rect x="1134.0" y="252.0" width="160.8" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1214.4" y="268.0" class="node-text">APPEND (.append())</text>
+  <rect x="1105.6" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1151.6" y="342.0" class="node-text">VAR: l</text>
+  <rect x="1215.6" y="326.0" width="107.6" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1269.4" y="342.0" class="node-text">STR(&quot;tres&quot;)</text>
+  <rect x="1400.0" y="252.0" width="122.8" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1461.4" y="268.0" class="node-text">FOR-IN: str s</text>
+  <rect x="1341.2" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1387.2" y="342.0" class="node-text">VAR: l</text>
+  <rect x="1451.2" y="326.0" width="130.4" height="32.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="1516.4" y="342.0" class="node-text">BLOC (1 sent.)</text>
+  <rect x="1470.4" y="400.0" width="92.0" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1516.4" y="416.0" class="node-text">PRINTLN</text>
+  <rect x="1470.4" y="474.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1516.4" y="490.0" class="node-text">VAR: s</text>
+  <rect x="1607.2" y="252.0" width="107.6" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1661.0" y="268.0" class="node-text">DECL: int r</text>
+  <rect x="1599.6" y="326.0" width="122.8" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1661.0" y="342.0" class="node-text">CRIDA: proc()</text>
+  <rect x="1941.8" y="104.0" width="206.4" height="32.0" rx="6" ry="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="2045.0" y="120.0" class="node-text">FUNC: senseRetorn -&gt; int</text>
+  <rect x="1740.4" y="178.0" width="115.2" height="32.0" rx="6" ry="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="1798.0" y="194.0" class="node-text">PARAM: int a</text>
+  <rect x="2046.4" y="178.0" width="130.4" height="32.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="2111.6" y="194.0" class="node-text">BLOC (2 sent.)</text>
+  <rect x="1873.6" y="252.0" width="107.6" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1927.4" y="268.0" class="node-text">DECL: int a</text>
+  <rect x="1881.4" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1927.4" y="342.0" class="node-text">INT(3)</text>
+  <rect x="2128.4" y="252.0" width="92.0" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="2174.4" y="268.0" class="node-text">IF</text>
+  <rect x="2054.2" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="2100.2" y="342.0" class="node-text">OP(&gt;)</text>
+  <rect x="1999.2" y="400.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="2045.2" y="416.0" class="node-text">VAR: a</text>
+  <rect x="2109.2" y="400.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="2155.2" y="416.0" class="node-text">INT(0)</text>
+  <rect x="2219.2" y="326.0" width="130.4" height="32.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="2284.4" y="342.0" class="node-text">BLOC (1 sent.)</text>
+  <rect x="2230.6" y="400.0" width="107.6" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="2284.4" y="416.0" class="node-text">RETURN expr</text>
+  <rect x="2238.4" y="474.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="2284.4" y="490.0" class="node-text">INT(1)</text>
+  <rect x="2382.8" y="104.0" width="100.0" height="32.0" rx="6" ry="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="2432.8" y="120.0" class="node-text">PROC: proc</text>
+  <rect x="2367.6" y="178.0" width="130.4" height="32.0" rx="6" ry="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="2432.8" y="194.0" class="node-text">BLOC (1 sent.)</text>
+  <rect x="2379.0" y="252.0" width="107.6" height="32.0" rx="6" ry="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="2432.8" y="268.0" class="node-text">RETURN expr</text>
+  <rect x="2386.8" y="326.0" width="92.0" height="32.0" rx="6" ry="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="2432.8" y="342.0" class="node-text">INT(42)</text>
+</svg>

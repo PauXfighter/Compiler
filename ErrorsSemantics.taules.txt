@@ -1,0 +1,12 @@
+=== TAULA DE SUBPROGRAMES (PROCEDIMENTS I FUNCIONS) ===
+PROC  | main             | retorn=void       | params=[] | L1:C1
+FUNC  | senseRetorn      | retorn=int        | params=[int] | L17:C1
+PROC  | proc             | retorn=void       | params=[] | L24:C1
+
+=== TAULA DE VARIABLES, CONSTANTS I PARÀMETRES ===
+v0 | c            | int        | CONST  | sub=main           | nivell=0 | mida=4B | L2:C5
+v1 | x            | int        | VAR    | sub=main           | nivell=0 | mida=4B | L4:C9
+v2 | l            | int[]      | VAR    | sub=main           | nivell=0 | mida=4B | L9:C11
+v3 | s            | str        | VAR    | sub=main           | nivell=1 | mida=4B | L11:C5
+v4 | r            | int        | VAR    | sub=main           | nivell=0 | mida=4B | L14:C9
+v5 | a            | int        | PARAM  | sub=senseRetorn    | nivell=0 | mida=4B | L17:C25
