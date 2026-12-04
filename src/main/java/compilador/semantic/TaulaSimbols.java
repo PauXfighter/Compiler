@@ -44,7 +44,7 @@ public class TaulaSimbols {
         return true;
     }
 
-    public SimbolSubprograma buscarSubprograma(String nom) {
+    public SimbolSubprograma cercarSubprograma(String nom) {
         return subprogrames.get(nom);
     }
 
@@ -83,7 +83,7 @@ public class TaulaSimbols {
     // --- Gestió de variables, constants i paràmetres ---
 
     // Cerca només a l'àmbit més intern (el cim de la pila)
-    public SimbolVariable buscarEnAmbitActual(String nom) {
+    public SimbolVariable cercarEnAmbitActual(String nom) {
         if (pilaAmbits.isEmpty()) {
             return null;
         }
@@ -91,7 +91,7 @@ public class TaulaSimbols {
     }
 
     // Cerca des de l'àmbit actual cap a fora per comprovar visibilitat i evitar ombrat
-    public SimbolVariable buscarVariable(String nom) {
+    public SimbolVariable cercarVariable (String nom) {
         for (Ambit ambit : pilaAmbits) {
             SimbolVariable v = ambit.obtenir(nom);
             if (v != null) {

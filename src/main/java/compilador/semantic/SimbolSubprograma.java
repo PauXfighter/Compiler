@@ -6,7 +6,7 @@ import java.util.List;
 
 import compilador.ast.TipusDada;
 
-// Entrada de la Taula de Símbols per a un subprograma (procediment o funció).
+// Entrada de la Taula de Símbols per a un subprograma.
 
 public class SimbolSubprograma {
     private final String nom;

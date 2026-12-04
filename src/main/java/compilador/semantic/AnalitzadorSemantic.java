@@ -63,13 +63,13 @@ public class AnalitzadorSemantic {
             return;
         }
 
-        // --- PASSADA 1: Registre de signatures de subprogrames ---
+        // --- Primera passada, Registram cada subprograma ---
         for (SubprogramaNode sub : programa.getSubprogrames()) {
             registrarSignatura(sub);
         }
 
-        // Validació del punt d'entrada obligatori: def main()
-        SimbolSubprograma mainSim = taula.buscarSubprograma("main");
+        // Validació de def main()
+        SimbolSubprograma mainSim = taula.cercarSubprograma("main");
         if (mainSim == null) {
             error(1, 1, "Falta el procediment principal obligatori 'def main()'.");
         } else {
@@ -83,7 +83,7 @@ public class AnalitzadorSemantic {
             }
         }
 
-        // --- PASSADA 2: Anàlisi semàntic del cos de cada subprograma ---
+        // --- Segona passada anàlisi semàntic del cos de cada subprograma ---
         for (SubprogramaNode sub : programa.getSubprogrames()) {
             analitzarSubprograma(sub);
         }
@@ -102,7 +102,7 @@ public class AnalitzadorSemantic {
                 sub.getLinia(), sub.getColumna());
 
         if (!taula.registrarSubprograma(simbol)) {
-            SimbolSubprograma existent = taula.buscarSubprograma(sub.getNom());
+            SimbolSubprograma existent = taula.cercarSubprograma(sub.getNom());
             error(sub.getLinia(), sub.getColumna(),
                     "El subprograma '" + sub.getNom() + "' ja està definit a la línia " + existent.getLinia() + ".");
         }
@@ -113,9 +113,9 @@ public class AnalitzadorSemantic {
         taula.setSubprogramaActual(sub.getNom());
         taula.entrarAmbit("subprograma:" + sub.getNom());
 
-        // Els paràmetres pertanyen al mateix àmbit que el cos del subprograma
+        // Revisam els paràmetres per detectar duplicats dins del mateix subprograma
         for (ParametreNode p : sub.getParametres()) {
-            SimbolVariable existent = taula.buscarEnAmbitActual(p.getNom());
+            SimbolVariable existent = taula.cercarEnAmbitActual(p.getNom());
             if (existent != null) {
                 error(p.getLinia(), p.getColumna(),
                         "Paràmetre duplicat '" + p.getNom() + "' al subprograma '" + sub.getNom() + "'.");
@@ -130,7 +130,7 @@ public class AnalitzadorSemantic {
             garanteixRetorn = analitzarLlistaSentencies(sub.getCos().getSentencies());
         }
 
-        // Tota funció ha de garantir un return en tots els camins d'execució
+        //  Si es una funció que no garanteix retorn, llavors error
         if (sub.esFuncio() && !garanteixRetorn) {
             error(sub.getLinia(), sub.getColumna(),
                     "La funció '" + sub.getNom() + "' no garanteix una sentència 'return' en tots els camins d'execució.");
@@ -163,63 +163,63 @@ public class AnalitzadorSemantic {
 
     // Retorna true si aquesta sentència garanteix l'execució d'un 'return'
     private boolean analitzarSentencia(SentenciaNode s) {
-        if (s instanceof DeclaracioNode) {
-            analitzarDeclaracio((DeclaracioNode) s);
-            return false;
-        }
-        if (s instanceof AssignacioNode) {
-            analitzarAssignacio((AssignacioNode) s);
-            return false;
-        }
-        if (s instanceof IncrementDecrementNode) {
-            analitzarIncrementDecrement((IncrementDecrementNode) s);
-            return false;
-        }
-        if (s instanceof CondicionalNode) {
-            return analitzarCondicional((CondicionalNode) s);
-        }
-        if (s instanceof WhileNode) {
-            analitzarWhile((WhileNode) s);
-            return false;
-        }
-        if (s instanceof ForInNode) {
-            analitzarForIn((ForInNode) s);
-            return false;
-        }
-        if (s instanceof CridaSentenciaNode) {
-            analitzarCridaSentencia((CridaSentenciaNode) s);
-            return false;
-        }
-        if (s instanceof AppendNode) {
-            analitzarAppend((AppendNode) s);
-            return false;
-        }
-        if (s instanceof PrintNode) {
-            analitzarPrint((PrintNode) s);
-            return false;
-        }
-        if (s instanceof RetornNode) {
-            analitzarRetorn((RetornNode) s);
-            return true;
-        }
-        return false;
+        return switch (s) {
+            case DeclaracioNode declaracioNode -> {
+                analitzarDeclaracio(declaracioNode);
+                yield false;
+            }
+            case AssignacioNode assignacioNode -> {
+                analitzarAssignacio(assignacioNode);
+                yield false;
+            }
+            case IncrementDecrementNode incrementDecrementNode -> {
+                analitzarIncrementDecrement(incrementDecrementNode);
+                yield false;
+            }
+            case CondicionalNode condicionalNode -> analitzarCondicional(condicionalNode);
+            case WhileNode whileNode -> {
+                analitzarWhile(whileNode);
+                yield false;
+            }
+            case ForInNode forInNode -> {
+                analitzarForIn(forInNode);
+                yield false;
+            }
+            case CridaSentenciaNode cridaSentenciaNode -> {
+                analitzarCridaSentencia(cridaSentenciaNode);
+                yield false;
+            }
+            case AppendNode appendNode -> {
+                analitzarAppend(appendNode);
+                yield false;
+            }
+            case PrintNode printNode -> {
+                analitzarPrint(printNode);
+                yield false;
+            }
+            case RetornNode retornNode -> {
+                analitzarRetorn(retornNode);
+                yield true;
+            }
+            default -> false;
+        };
     }
 
-    // --- Comprovació de declaracions i ombrat (shadowing) ---
+    // --- Comprovació de declaracions i ombrat ---
 
     private boolean comprovarNovaDeclaracio(String nom, int linia, int columna) {
-        SimbolVariable mateixAmbit = taula.buscarEnAmbitActual(nom);
+        SimbolVariable mateixAmbit = taula.cercarEnAmbitActual(nom);
         if (mateixAmbit != null) {
             String detall = mateixAmbit.esParametre() ? "com a paràmetre" : "en aquest mateix àmbit";
             error(linia, columna,
-                    "L'identificador '" + nom + "' ja està declarat " + detall + " (línia " + mateixAmbit.getLinia() + ").");
+                    "L'identificador '" + nom + "' ja està declarat " + detall + " (línia " + mateixAmbit.getLinia() + ".");
             return false;
         }
-        SimbolVariable exterior = taula.buscarVariable(nom);
+        SimbolVariable exterior = taula.cercarVariable(nom);
         if (exterior != null) {
             error(linia, columna,
-                    "No es permet fer ombrat (shadowing) de la variable '" + nom + "' declarada a un bloc exterior (línia "
-                            + exterior.getLinia() + ").");
+                    "No es permet fer ombrat de la variable '" + nom + "' declarada a un bloc exterior (línia "
+                            + exterior.getLinia() + ".");
             return false;
         }
         return true;
@@ -246,7 +246,7 @@ public class AnalitzadorSemantic {
 
     private void analitzarAssignacio(AssignacioNode node) {
         AccesVariableNode desti = node.getDesti();
-        SimbolVariable sim = taula.buscarVariable(desti.getNom());
+        SimbolVariable sim = taula.cercarVariable(desti.getNom());
         TipusDada tipusDesti = analitzarAccesVariable(desti);
 
         if (sim != null && sim.esConstant()) {
@@ -270,15 +270,15 @@ public class AnalitzadorSemantic {
             // += i -= operen exclusivament sobre enters
             if (!tipusDesti.equals(TipusDada.INT) || !tipusValor.equals(TipusDada.INT)) {
                 error(node.getLinia(), node.getColumna(),
-                        "L'operador '" + node.getOperador() + "' requereix operands de tipus 'int' (trobats: '"
-                                + tipusDesti + "' i '" + tipusValor + "').");
+                        "L'operador '" + node.getOperador() + "' requereix operands de tipus 'int'. Trobats: '"
+                                + tipusDesti + "' i '" + tipusValor + "'.");
             }
         }
     }
 
     private void analitzarIncrementDecrement(IncrementDecrementNode node) {
         AccesVariableNode desti = node.getDesti();
-        SimbolVariable sim = taula.buscarVariable(desti.getNom());
+        SimbolVariable sim = taula.cercarVariable(desti.getNom());
         TipusDada tipusDesti = analitzarAccesVariable(desti);
 
         if (sim != null && sim.esConstant()) {
@@ -288,8 +288,8 @@ public class AnalitzadorSemantic {
 
         if (!tipusDesti.esError() && !tipusDesti.equals(TipusDada.INT)) {
             error(node.getLinia(), node.getColumna(),
-                    "L'operador '" + node.getOperador() + "' requereix un operand de tipus 'int' (trobat: '"
-                            + tipusDesti + "').");
+                    "L'operador '" + node.getOperador() + "' requereix un operand de tipus 'int'. Trobat: '"
+                            + tipusDesti + "'.");
         }
     }
 
@@ -299,7 +299,7 @@ public class AnalitzadorSemantic {
         TipusDada tipusCond = analitzarExpressio(node.getCondicio(), null);
         if (!tipusCond.esError() && !tipusCond.equals(TipusDada.BOOL)) {
             error(node.getCondicio().getLinia(), node.getCondicio().getColumna(),
-                    "La condició d'un 'if' ha de ser de tipus 'bool' (trobat: '" + tipusCond + "').");
+                    "La condició d'un 'if' ha de ser de tipus 'bool'. Trobat: '" + tipusCond + "'.");
         }
 
         boolean retornaIf = analitzarBloc(node.getBlocIf(), "if");
@@ -314,7 +314,7 @@ public class AnalitzadorSemantic {
         TipusDada tipusCond = analitzarExpressio(node.getCondicio(), null);
         if (!tipusCond.esError() && !tipusCond.equals(TipusDada.BOOL)) {
             error(node.getCondicio().getLinia(), node.getCondicio().getColumna(),
-                    "La condició d'un 'while' ha de ser de tipus 'bool' (trobat: '" + tipusCond + "').");
+                    "La condició d'un 'while' ha de ser de tipus 'bool'. Trobat: '" + tipusCond + "'.");
         }
         analitzarBloc(node.getCos(), "while");
     }
@@ -325,7 +325,7 @@ public class AnalitzadorSemantic {
         if (!tipusIter.esError()) {
             if (!tipusIter.esLlista()) {
                 error(node.getIterable().getLinia(), node.getIterable().getColumna(),
-                        "L'expressió d'un bucle 'for-in' ha de ser una llista (trobat: '" + tipusIter + "').");
+                        "L'expressió d'un bucle 'for-in' ha de ser una llista. Trobat: '" + tipusIter + "'.");
             } else {
                 TipusDada tipusElem = tipusIter.tipusElement();
                 if (!tipusElem.equals(node.getTipusVariable())) {
@@ -351,7 +351,7 @@ public class AnalitzadorSemantic {
     // --- Crides, append, print i return ---
 
     private SimbolSubprograma validarCrida(String nom, List<ExpressioNode> arguments, int linia, int columna) {
-        SimbolSubprograma sub = taula.buscarSubprograma(nom);
+        SimbolSubprograma sub = taula.cercarSubprograma(nom);
         if (sub == null) {
             error(linia, columna, "Subprograma no declarat: '" + nom + "'.");
             // Analitzam igualment els arguments per detectar possibles errors interns
@@ -392,7 +392,7 @@ public class AnalitzadorSemantic {
 
     private void analitzarAppend(AppendNode node) {
         AccesVariableNode obj = node.getObjecte();
-        SimbolVariable sim = taula.buscarVariable(obj.getNom());
+        SimbolVariable sim = taula.cercarVariable(obj.getNom());
         TipusDada tipusObj = analitzarAccesVariable(obj);
 
         if (sim != null && sim.esConstant()) {
@@ -408,7 +408,7 @@ public class AnalitzadorSemantic {
         }
         if (!tipusObj.esLlista()) {
             error(node.getLinia(), node.getColumna(),
-                    "El mètode 'append' només es pot aplicar sobre llistes (trobat: '" + tipusObj + "').");
+                    "El mètode 'append' només es pot aplicar sobre llistes. Trobat: '" + tipusObj + "'.");
             return;
         }
         if (!tipusElemReal.esError() && !esCompatible(tipusElemEsperat, tipusElemReal)) {
@@ -423,7 +423,7 @@ public class AnalitzadorSemantic {
             TipusDada t = analitzarExpressio(arg, null);
             if (!t.esError() && t.esVoid()) {
                 error(arg.getLinia(), arg.getColumna(),
-                        "No es pot imprimir una expressió sense valor (void).");
+                        "No es pot imprimir una expressió sense valor");
             }
         }
     }
@@ -464,24 +464,17 @@ public class AnalitzadorSemantic {
         }
 
         TipusDada resultat;
-        if (expr instanceof LiteralNode) {
-            resultat = ((LiteralNode) expr).getTipusLiteral();
-        } else if (expr instanceof LiteralLlistaNode) {
-            resultat = analitzarLiteralLlista((LiteralLlistaNode) expr, tipusEsperat);
-        } else if (expr instanceof AccesVariableNode) {
-            resultat = analitzarAccesVariable((AccesVariableNode) expr);
-        } else if (expr instanceof LenNode) {
-            resultat = analitzarLen((LenNode) expr);
-        } else if (expr instanceof OperacioBinariaNode) {
-            resultat = analitzarOperacioBinaria((OperacioBinariaNode) expr);
-        } else if (expr instanceof OperacioUnariaNode) {
-            resultat = analitzarOperacioUnaria((OperacioUnariaNode) expr);
-        } else if (expr instanceof CridaFuncioNode) {
-            resultat = analitzarCridaFuncio((CridaFuncioNode) expr);
-        } else if (expr instanceof LecturaNode) {
-            resultat = ((LecturaNode) expr).getTipusLectura();
-        } else {
-            resultat = TipusDada.ERROR;
+        // Inferim el tipus de l'expressió segons el seu tipus concret
+        switch (expr) {
+            case LiteralNode literalNode -> resultat = literalNode.getTipusLiteral();
+            case LiteralLlistaNode literalLlistaNode -> resultat = analitzarLiteralLlista(literalLlistaNode, tipusEsperat);
+            case AccesVariableNode accesVariableNode -> resultat = analitzarAccesVariable(accesVariableNode);
+            case LenNode lenNode -> resultat = analitzarLen(lenNode);
+            case OperacioBinariaNode operacioBinariaNode -> resultat = analitzarOperacioBinaria(operacioBinariaNode);
+            case OperacioUnariaNode operacioUnariaNode -> resultat = analitzarOperacioUnaria(operacioUnariaNode);
+            case CridaFuncioNode cridaFuncioNode -> resultat = analitzarCridaFuncio(cridaFuncioNode);
+            case LecturaNode lecturaNode -> resultat = lecturaNode.getTipusLectura();
+            default -> resultat = TipusDada.ERROR;
         }
 
         expr.setTipusInferit(resultat);
@@ -516,7 +509,7 @@ public class AnalitzadorSemantic {
             } else if (!esCompatible(tipusElemInferit, t)) {
                 error(elem.getLinia(), elem.getColumna(),
                         "Tots els elements d'una llista han de ser del mateix tipus (s'esperava '"
-                                + tipusElemInferit + "', trobat '" + t + "').");
+                                + tipusElemInferit + "', trobat '" + t + "'.");
                 hiHaError = true;
             }
         }
@@ -528,7 +521,7 @@ public class AnalitzadorSemantic {
     }
 
     private TipusDada analitzarAccesVariable(AccesVariableNode node) {
-        SimbolVariable sim = taula.buscarVariable(node.getNom());
+        SimbolVariable sim = taula.cercarVariable(node.getNom());
         if (sim == null) {
             error(node.getLinia(), node.getColumna(),
                     "Variable no declarada: '" + node.getNom() + "'.");
@@ -544,7 +537,7 @@ public class AnalitzadorSemantic {
             TipusDada tipusIdx = analitzarExpressio(idx, null);
             if (!tipusIdx.esError() && !tipusIdx.equals(TipusDada.INT)) {
                 error(idx.getLinia(), idx.getColumna(),
-                        "L'índex d'una llista ha de ser de tipus 'int' (trobat: '" + tipusIdx + "').");
+                        "L'índex d'una llista ha de ser de tipus 'int'. Trobat: '" + tipusIdx + "'.");
             }
             if (!tipusActual.esError()) {
                 if (!tipusActual.esLlista()) {
@@ -565,7 +558,7 @@ public class AnalitzadorSemantic {
         TipusDada tipusObj = analitzarAccesVariable(node.getObjecte());
         if (!tipusObj.esError() && !tipusObj.esLlista()) {
             error(node.getLinia(), node.getColumna(),
-                    "El mètode 'len()' només es pot aplicar sobre llistes (trobat: '" + tipusObj + "').");
+                    "El mètode 'len()' només es pot aplicar sobre llistes. Trobat: '" + tipusObj + "'.");
             return TipusDada.ERROR;
         }
         return TipusDada.INT;
@@ -581,53 +574,45 @@ public class AnalitzadorSemantic {
 
         String op = node.getOperador();
         switch (op) {
-            case "+":
-            case "-":
-            case "*":
-            case "/":
-            case "%":
+            case "+", "-", "*", "/", "%" -> {
                 if (!esq.equals(TipusDada.INT) || !dre.equals(TipusDada.INT)) {
                     error(node.getLinia(), node.getColumna(),
-                            "L'operador aritmètic '" + op + "' requereix operands de tipus 'int' (trobats: '"
-                                    + esq + "' i '" + dre + "').");
+                            "L'operador aritmètic '" + op + "' requereix operands de tipus 'int'. Trobat: '"
+                                    + esq + "' i '" + dre + "'.");
                     return TipusDada.ERROR;
                 }
                 return TipusDada.INT;
-
-            case "<":
-            case ">":
-            case "<=":
-            case ">=":
+            }
+            case "<", ">", "<=", ">=" -> {
                 if (!esq.equals(TipusDada.INT) || !dre.equals(TipusDada.INT)) {
                     error(node.getLinia(), node.getColumna(),
-                            "L'operador relacional '" + op + "' requereix operands de tipus 'int' (trobats: '"
-                                    + esq + "' i '" + dre + "').");
+                            "L'operador relacional '" + op + "' requereix operands de tipus 'int'. Trobat: '"
+                                    + esq + "' i '" + dre + "'.");
                     return TipusDada.ERROR;
                 }
                 return TipusDada.BOOL;
-
-            case "==":
-            case "!=":
+            }
+            case "==", "!=" -> {
                 if (!esq.equals(dre)) {
                     error(node.getLinia(), node.getColumna(),
-                            "L'operador '" + op + "' requereix operands del mateix tipus (trobats: '"
-                                    + esq + "' i '" + dre + "').");
+                            "L'operador '" + op + "' requereix operands del mateix tipus. Trobat: '"
+                                    + esq + "' i '" + dre + "'.");
                     return TipusDada.ERROR;
                 }
                 return TipusDada.BOOL;
-
-            case "&&":
-            case "||":
+            }
+            case "&&", "||" -> {
                 if (!esq.equals(TipusDada.BOOL) || !dre.equals(TipusDada.BOOL)) {
                     error(node.getLinia(), node.getColumna(),
-                            "L'operador lògic '" + op + "' requereix operands de tipus 'bool' (trobats: '"
-                                    + esq + "' i '" + dre + "').");
+                            "L'operador lògic '" + op + "' requereix operands de tipus 'bool'. Trobat: '"
+                                    + esq + "' i '" + dre + "'.");
                     return TipusDada.ERROR;
                 }
                 return TipusDada.BOOL;
-
-            default:
+            }
+            default -> {
                 return TipusDada.ERROR;
+            }
         }
     }
 
@@ -640,7 +625,7 @@ public class AnalitzadorSemantic {
         if ("!".equals(node.getOperador())) {
             if (!tipusOp.equals(TipusDada.BOOL)) {
                 error(node.getLinia(), node.getColumna(),
-                        "L'operador lògic '!' requereix un operand de tipus 'bool' (trobat: '" + tipusOp + "').");
+                        "L'operador lògic '!' requereix un operand de tipus 'bool'. Trobat: '" + tipusOp + "'.");
                 return TipusDada.ERROR;
             }
             return TipusDada.BOOL;
@@ -649,7 +634,7 @@ public class AnalitzadorSemantic {
         if ("-".equals(node.getOperador())) {
             if (!tipusOp.equals(TipusDada.INT)) {
                 error(node.getLinia(), node.getColumna(),
-                        "El menys unari '-' requereix un operand de tipus 'int' (trobat: '" + tipusOp + "').");
+                        "El menys unari '-' requereix un operand de tipus 'int'. Trobat: '" + tipusOp + "'.");
                 return TipusDada.ERROR;
             }
             return TipusDada.INT;
