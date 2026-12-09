@@ -120,7 +120,9 @@ public class AnalitzadorSemantic {
                 error(p.getLinia(), p.getColumna(),
                         "Paràmetre duplicat '" + p.getNom() + "' al subprograma '" + sub.getNom() + "'.");
             } else {
-                taula.inserirVariable(p.getNom(), p.getTipus(), false, true, p.getLinia(), p.getColumna());
+                SimbolVariable sim = taula.inserirVariable(
+                        p.getNom(), p.getTipus(), false, true, p.getLinia(), p.getColumna());
+                p.setSimbol(sim);
             }
         }
 
@@ -235,10 +237,11 @@ public class AnalitzadorSemantic {
                                 + "': s'esperava '" + node.getTipus() + "', però s'ha trobat '" + tipusInit + "'.");
             }
         }
-
+        // Si la declaració és vàlida, l'afegim a la taula de símbols i guardam el símbol al node per a ús posterior
         if (comprovarNovaDeclaracio(node.getNom(), node.getLinia(), node.getColumna())) {
-            taula.inserirVariable(node.getNom(), node.getTipus(), node.esConstant(), false,
+            SimbolVariable sim = taula.inserirVariable(node.getNom(), node.getTipus(), node.esConstant(), false,
                     node.getLinia(), node.getColumna());
+            node.setSimbol(sim);
         }
     }
 
@@ -338,9 +341,11 @@ public class AnalitzadorSemantic {
         }
 
         taula.entrarAmbit("for-in");
+        // Si la declaració és vàlida, l'afegim a la taula de símbols i guardam el símbol al node per a ús posterior
         if (comprovarNovaDeclaracio(node.getNomVariable(), node.getLinia(), node.getColumna())) {
-            taula.inserirVariable(node.getNomVariable(), node.getTipusVariable(), false, false,
+            SimbolVariable sim = taula.inserirVariable(node.getNomVariable(), node.getTipusVariable(), false, false,
                     node.getLinia(), node.getColumna());
+            node.setSimbol(sim);
         }
         if (node.getCos() != null) {
             analitzarLlistaSentencies(node.getCos().getSentencies());
@@ -531,7 +536,8 @@ public class AnalitzadorSemantic {
             node.setTipusInferit(TipusDada.ERROR);
             return TipusDada.ERROR;
         }
-
+        // Guardam el símbol al node per a ús posterior
+        node.setSimbol(sim);
         TipusDada tipusActual = sim.getTipus();
         for (ExpressioNode idx : node.getIndexos()) {
             TipusDada tipusIdx = analitzarExpressio(idx, null);

@@ -3,6 +3,8 @@ package compilador.ast;
 import java.util.ArrayList;
 import java.util.List;
 
+import compilador.semantic.SimbolVariable;
+
 // Node per al bucle per elements
 
 public class ForInNode extends SentenciaNode {
@@ -10,6 +12,7 @@ public class ForInNode extends SentenciaNode {
     private final String nomVariable;
     private final ExpressioNode iterable;
     private final BlocNode cos;
+    private SimbolVariable simbol;
 
     public ForInNode(TipusDada tipusVariable, String nomVariable, ExpressioNode iterable,
                      BlocNode cos, int linia, int columna) {
@@ -41,6 +44,14 @@ public class ForInNode extends SentenciaNode {
     @Override
     public String getEtiqueta() {
         return "FOR-IN: " + tipusVariable + " " + nomVariable;
+    }
+
+    public SimbolVariable getSimbol() {
+        return simbol;
+    }
+
+    public void setSimbol(SimbolVariable simbol) {
+        this.simbol = simbol;
     }
 
     @Override

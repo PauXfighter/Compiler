@@ -3,6 +3,8 @@ package compilador.ast;
 import java.util.ArrayList;
 import java.util.List;
 
+import compilador.semantic.SimbolVariable;
+
 /*
  Node per a declaracions de variables (amb o sense inicialitzar)
  i de constants.
@@ -12,6 +14,7 @@ public class DeclaracioNode extends SentenciaNode {
     private final TipusDada tipus;
     private final String nom;
     private final ExpressioNode inicialitzador;
+    private SimbolVariable simbol;
 
     public DeclaracioNode(boolean esConstant, TipusDada tipus, String nom,
                           ExpressioNode inicialitzador, int linia, int columna) {
@@ -46,6 +49,14 @@ public class DeclaracioNode extends SentenciaNode {
     public String getEtiqueta() {
         String prefix = esConstant ? "CONST: " : "DECL: ";
         return prefix + tipus + " " + nom;
+    }
+
+    public SimbolVariable getSimbol() {
+        return simbol;
+    }
+
+    public void setSimbol(SimbolVariable simbol) {
+        this.simbol = simbol;
     }
 
     @Override

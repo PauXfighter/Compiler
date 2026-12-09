@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import compilador.semantic.SimbolVariable;
+
 /*
  Node que representa tant una variable simple (x) com un accés indexat
  d'1 fins a N dimensions (llista[i], matriu[i][j], cub[i][j][k]).
@@ -11,6 +13,7 @@ import java.util.List;
 public class AccesVariableNode extends ExpressioNode {
     private final String nom;
     private final List<ExpressioNode> indexos;
+    private SimbolVariable simbol;
 
     public AccesVariableNode(String nom, int linia, int columna) {
         super(linia, columna);
@@ -45,6 +48,14 @@ public class AccesVariableNode extends ExpressioNode {
             sb.append("[]");
         }
         return sb.toString();
+    }
+
+    public SimbolVariable getSimbol() {
+        return simbol;
+    }
+
+    public void setSimbol(SimbolVariable simbol) {
+        this.simbol = simbol;
     }
 
     @Override
