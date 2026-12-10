@@ -153,7 +153,7 @@ public class Compilador {
                     programaC3A.exportarC3A(fitxerSortidaC3A);
                     programaC3A.exportarTaules(fitxerSortidaTaules);
                     System.out.println("=== Fi de la Generació de Codi Intermedi ===");
-                    System.out.println("Codi intermedi (C3@) generat: " + fitxerSortidaC3A);
+                    System.out.println("Codi intermedi generat: " + fitxerSortidaC3A);
                     System.out.println("Taules TP/TV actualitzades amb temporals i desplaçaments: " + fitxerSortidaTaules);
                 } else {
                     System.out.println("\nS'omet la generació de codi intermedi perquè s'han detectat errors semàntics.");
@@ -169,7 +169,7 @@ public class Compilador {
                 gestorErrors.generarFitxerErrors(fitxerSortidaErrors);
                 System.err.println("Fitxer d'errors generat: " + fitxerSortidaErrors);
             } else {
-                System.out.println("\nCompilació completada fins a Codi Intermedi (C3@): no s'ha detectat cap error.");
+                System.out.println("\nCompilació completada fins a Codi Intermedi: no s'ha detectat cap error.");
             }
 
         } catch (Exception e) {
