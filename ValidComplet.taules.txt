@@ -1,25 +1,79 @@
-=== TAULA DE SUBPROGRAMES (PROCEDIMENTS I FUNCIONS) ===
-PROC  | main             | retorn=void       | params=[] | L1:C1
-FUNC  | helper           | retorn=int        | params=[int, int] | L53:C1
-FUNC  | factorial        | retorn=int        | params=[int] | L66:C1
-PROC  | afegeixDoble     | retorn=void       | params=[int[], int] | L73:C1
+=== TAULA DE PROCEDIMENTS (TP) - SUBPROGRAMES D'USUARI ===
+PROC   | main             | etiq=p_main             | prof=1 | retorn=void       | params=0 | ocupVL=172B | ocupPar=0B
+FUNC   | helper           | etiq=p_helper           | prof=1 | retorn=int        | params=2 | ocupVL=20B | ocupPar=8B
+FUNC   | factorial        | etiq=p_factorial        | prof=1 | retorn=int        | params=1 | ocupVL=12B | ocupPar=4B
+PROC   | afegeixDoble     | etiq=p_afegeixDoble     | prof=1 | retorn=void       | params=2 | ocupVL=4B | ocupPar=8B
 
-=== TAULA DE VARIABLES, CONSTANTS I PARÀMETRES ===
-v0 | x            | int        | VAR    | sub=main           | nivell=0 | mida=4B | L2:C9
-v1 | y            | bool       | VAR    | sub=main           | nivell=0 | mida=1B | L3:C10
-v2 | z            | char       | CONST  | sub=main           | nivell=0 | mida=1B | L4:C5
-v3 | text         | str        | VAR    | sub=main           | nivell=0 | mida=4B | L5:C9
-v4 | llista       | int[]      | VAR    | sub=main           | nivell=0 | mida=4B | L6:C11
-v5 | buida        | int[]      | VAR    | sub=main           | nivell=0 | mida=4B | L7:C11
-v6 | matriu       | int[][]    | VAR    | sub=main           | nivell=0 | mida=4B | L8:C13
-v7 | cub          | int[][][]  | VAR    | sub=main           | nivell=0 | mida=4B | L9:C15
-v8 | s            | int        | VAR    | sub=main           | nivell=1 | mida=4B | L13:C13
-v9 | s            | int        | VAR    | sub=main           | nivell=0 | mida=4B | L19:C9
-v10 | j            | int        | VAR    | sub=main           | nivell=1 | mida=4B | L28:C5
-v11 | r            | int        | VAR    | sub=main           | nivell=0 | mida=4B | L39:C9
-v12 | a            | int        | PARAM  | sub=helper         | nivell=0 | mida=4B | L53:C20
-v13 | b            | int        | PARAM  | sub=helper         | nivell=0 | mida=4B | L53:C27
-v14 | sum          | int        | VAR    | sub=helper         | nivell=0 | mida=4B | L54:C9
-v15 | n            | int        | PARAM  | sub=factorial      | nivell=0 | mida=4B | L66:C23
-v16 | l            | int[]      | PARAM  | sub=afegeixDoble   | nivell=0 | mida=4B | L73:C24
-v17 | v            | int        | PARAM  | sub=afegeixDoble   | nivell=0 | mida=4B | L73:C31
+=== TAULA DE PROCEDIMENTS (TP) - RUTINES EXTERNES (RUNTIME) ===
+EXTERN | print_int        | etiq=rt_print_int       | prof=0 | retorn=void       | params=1 | ocupVL=0B | ocupPar=0B
+EXTERN | print_bool       | etiq=rt_print_bool      | prof=0 | retorn=void       | params=1 | ocupVL=0B | ocupPar=0B
+EXTERN | print_char       | etiq=rt_print_char      | prof=0 | retorn=void       | params=1 | ocupVL=0B | ocupPar=0B
+EXTERN | print_str        | etiq=rt_print_str       | prof=0 | retorn=void       | params=1 | ocupVL=0B | ocupPar=0B
+EXTERN | print_list       | etiq=rt_print_list      | prof=0 | retorn=void       | params=1 | ocupVL=0B | ocupPar=0B
+EXTERN | print_ln         | etiq=rt_print_ln        | prof=0 | retorn=void       | params=0 | ocupVL=0B | ocupPar=0B
+EXTERN | read_int         | etiq=rt_read_int        | prof=0 | retorn=int        | params=0 | ocupVL=0B | ocupPar=0B
+EXTERN | read_bool        | etiq=rt_read_bool       | prof=0 | retorn=bool       | params=0 | ocupVL=0B | ocupPar=0B
+EXTERN | read_char        | etiq=rt_read_char       | prof=0 | retorn=char       | params=0 | ocupVL=0B | ocupPar=0B
+EXTERN | read_str         | etiq=rt_read_str        | prof=0 | retorn=str        | params=0 | ocupVL=0B | ocupPar=0B
+EXTERN | list_new         | etiq=rt_list_new        | prof=0 | retorn=int[]      | params=1 | ocupVL=0B | ocupPar=0B
+EXTERN | list_append      | etiq=rt_list_append     | prof=0 | retorn=void       | params=2 | ocupVL=0B | ocupPar=0B
+EXTERN | list_len         | etiq=rt_list_len        | prof=0 | retorn=int        | params=1 | ocupVL=0B | ocupPar=0B
+
+=== TAULA DE VARIABLES I TEMPORALS (TV) ===
+v0    | x            | int        | VAR    | proc=main           | ocup=4B | desp=-4  
+v1    | y            | bool       | VAR    | proc=main           | ocup=1B | desp=-8  
+v2    | z            | char       | CONST  | proc=main           | ocup=1B | desp=-12 
+v3    | text         | str        | VAR    | proc=main           | ocup=4B | desp=-16 
+v4    | llista       | int[]      | VAR    | proc=main           | ocup=4B | desp=-20 
+v5    | buida        | int[]      | VAR    | proc=main           | ocup=4B | desp=-24 
+v6    | matriu       | int[][]    | VAR    | proc=main           | ocup=4B | desp=-28 
+v7    | cub          | int[][][]  | VAR    | proc=main           | ocup=4B | desp=-32 
+v8    | s            | int        | VAR    | proc=main           | ocup=4B | desp=-36 
+v9    | s            | int        | VAR    | proc=main           | ocup=4B | desp=-40 
+v10   | j            | int        | VAR    | proc=main           | ocup=4B | desp=-44 
+v11   | r            | int        | VAR    | proc=main           | ocup=4B | desp=-48 
+v12   | a            | int        | PARAM  | proc=helper         | ocup=4B | desp=+8  
+v13   | b            | int        | PARAM  | proc=helper         | ocup=4B | desp=+12 
+v14   | sum          | int        | VAR    | proc=helper         | ocup=4B | desp=-4  
+v15   | n            | int        | PARAM  | proc=factorial      | ocup=4B | desp=+8  
+v16   | l            | int[]      | PARAM  | proc=afegeixDoble   | ocup=4B | desp=+8  
+v17   | v            | int        | PARAM  | proc=afegeixDoble   | ocup=4B | desp=+12 
+t0    | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-52 
+t1    | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-56 
+t2    | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-60 
+t3    | <temporal>   | int[][]    | TEMP   | proc=main           | ocup=4B | desp=-64 
+t4    | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-68 
+t5    | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-72 
+t6    | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-76 
+t7    | <temporal>   | int[][][]  | TEMP   | proc=main           | ocup=4B | desp=-80 
+t8    | <temporal>   | int[][]    | TEMP   | proc=main           | ocup=4B | desp=-84 
+t9    | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-88 
+t10   | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-92 
+t11   | <temporal>   | int[][]    | TEMP   | proc=main           | ocup=4B | desp=-96 
+t12   | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-100
+t13   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-104
+t14   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-108
+t15   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-112
+t16   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-116
+t17   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-120
+t18   | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-124
+t19   | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-128
+t20   | <temporal>   | int[][]    | TEMP   | proc=main           | ocup=4B | desp=-132
+t21   | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-136
+t22   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-140
+t23   | <temporal>   | int[]      | TEMP   | proc=main           | ocup=4B | desp=-144
+t24   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-148
+t25   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-152
+t26   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-156
+t27   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-160
+t28   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-164
+t29   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-168
+t30   | <temporal>   | int        | TEMP   | proc=main           | ocup=4B | desp=-172
+t31   | <temporal>   | int        | TEMP   | proc=helper         | ocup=4B | desp=-8  
+t32   | <temporal>   | int        | TEMP   | proc=helper         | ocup=4B | desp=-12 
+t33   | <temporal>   | int        | TEMP   | proc=helper         | ocup=4B | desp=-16 
+t34   | <temporal>   | int        | TEMP   | proc=helper         | ocup=4B | desp=-20 
+t35   | <temporal>   | int        | TEMP   | proc=factorial      | ocup=4B | desp=-4  
+t36   | <temporal>   | int        | TEMP   | proc=factorial      | ocup=4B | desp=-8  
+t37   | <temporal>   | int        | TEMP   | proc=factorial      | ocup=4B | desp=-12 
+t38   | <temporal>   | int        | TEMP   | proc=afegeixDoble   | ocup=4B | desp=-4  

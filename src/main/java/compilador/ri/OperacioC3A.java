@@ -41,6 +41,7 @@ public enum OperacioC3A {
     PMB,     // pmb arg1
     CALL,    // call arg1  |  desti = call arg1
     RTN,     // rtn arg1   |  rtn arg1, arg2
+    // Passatge de paràmetres a subprogrames
     PARAM_S; // param_s arg1
 
     public boolean esSaltCondicional() {

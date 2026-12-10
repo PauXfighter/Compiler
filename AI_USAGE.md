@@ -78,3 +78,15 @@ Aquest document recull de manera breu les intervencions d'eines d'IA generativa 
 - **Abast de la intervenció de la IA:**
   - Disseny incremental de la jerarquia completa de tipus i nodes de l'AST, accions de construcció a Java exportador SVG/DOT.
   - Revisió dels resultats de prova, suport en l'estructuració de la documentació tècnica en català i diagnòstic d'errors puntuals de compilació. La resta de codi ha estat creat, integrat i verificat directament pels alumnes.
+
+---
+
+## Sessió 6: Generació de Codi Intermedi (C3@), Taules TP/TV i Disposició de Memòria (Passos 6.1 a 6.5)
+- **Data:** 09/12/2026 - 10/12/2026
+- **Tasca realitzada:**
+  - Anotació dels nodes de l'AST (`ParametreNode`, `DeclaracioNode`, `ForInNode`, `AccesVariableNode`) amb el `SimbolVariable` resolt durant l'anàlisi semàntic (`AnalitzadorSemantic.java`) per desambiguar variables del mateix nom en àmbits germans en $O(1)$ (Pas 6.1).
+  - Creació del paquet `compilador.ri` (*representació intermèdia*) amb el model de quàdruples C3@ i taules internes (Pas 6.2): `OperacioC3A.java`, `InstruccioC3A.java`, `EntradaTV.java`, `EntradaTP.java` i `ProgramaC3A.java`, incloent les primitives `nouProc()`, `novaVar()`, `novaEtiqueta()`, `genera(...)`, el registre de rutines externes de *runtime* (E/S i llistes dinàmiques al *heap*) i el càlcul reutilitzable de la disposició de memòria a la pila (`calcularDisposicioMemoria()`, amb desplaçaments respecte `BP` i `ocupVL`).
+  - Implementació completa de `GeneradorC3A.java` per recorregut explícit de l'AST (Passos 6.3 i 6.4): generació d'expressions aritmètiques/relacionals/lògiques amb convenció booleana (`0` = fals, `-1` = cert), avaluació en curtcircuit (`&&`, `||`, `!`) sense *backpatching*, llistes i matrius dinàmiques $N$-dimensionals (`list_new`, `list_append`, `IND_VAL`/`IND_ASS` encadenats), avaluació prèvia d'arguments per a crides niades segures, baixada (*lowering*) de `for-in` a bucle indexat, inicialització per defecte de variables sense inicialitzador i despatx de `print`/`println`/`read*`.
+  - Integració de la fase de generació de C3@ a `Compilador.java` i validació experimental sobre `proves/ValidComplet.txt` (Pas 6.5), generant correctament `ValidComplet.c3a.txt` (297 línies) i `ValidComplet.taules.txt` amb `TP` (4 subprogrames d'usuari + 13 rutines externes) i `TV` (18 variables d'usuari `v0..v17` + 39 temporals `t0..t38` amb desplaçaments verificats al byte).
+- **Abast de la intervenció de la IA:**
+  - Alineament del disseny del *middle-end* amb el material teòric de l'assignatura (C3@ i gestió de memòria en temps d'execució), propostes de codi guiades pas a pas, explicació detallada de cada bloc del generador i auditoria dels fitxers generats (`.c3a.txt` i `.taules.txt`). El codi ha estat creat, adaptat (`compilador.ri`), compilat i executat pels alumnes.

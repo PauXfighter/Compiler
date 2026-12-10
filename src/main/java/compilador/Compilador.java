@@ -14,6 +14,8 @@ import java.util.List;
 import compilador.ast.ExportadorAST;
 import compilador.ast.NodeAST;
 import compilador.ast.ProgramaNode;
+import compilador.ri.GeneradorC3A;
+import compilador.ri.ProgramaC3A;
 import compilador.semantic.AnalitzadorSemantic;
 import java_cup.runtime.Symbol;
 
@@ -51,12 +53,12 @@ public class Compilador {
         String fitxerSortidaAstDot = nomBase + ".ast.dot";
         String fitxerSortidaErrors = nomBase + ".errors.txt";
         String fitxerSortidaTaules = nomBase + ".taules.txt";
+        String fitxerSortidaC3A = nomBase + ".c3a.txt";
 
         GestorErrors gestorErrors = new GestorErrors();
         List<String> registreTokens = new ArrayList<>();
 
         try {
-
 // ------------------------------------- Anàlisi Lèxic ---------------------------------------------------
             try (BufferedReader readerLexic = new BufferedReader(
                     new InputStreamReader(new FileInputStream(fitxerEntrada), StandardCharsets.UTF_8))) {
@@ -134,6 +136,32 @@ public class Compilador {
                 System.out.println("\nS'omet l'anàlisi semàntic perquè s'han detectat errors lèxics o sintàctics previs.");
             }
 
+
+// ----------------------------- Anàlisi Semàntic i Codi Intermedi -----------------------------------
+            if (ast != null && !gestorErrors.teErrors()) {
+                System.out.println("\n=== Iniciant l'Anàlisi Semàntic ===");
+                AnalitzadorSemantic semantic = new AnalitzadorSemantic(gestorErrors);
+                semantic.analitzar(ast);
+                semantic.getTaulaSimbols().exportarTaules(fitxerSortidaTaules);
+                System.out.println("=== Fi de l'Anàlisi Semàntic ===");
+                System.out.println("Taula de símbols generada: " + fitxerSortidaTaules);
+
+                if (!gestorErrors.teErrors()) {
+                    System.out.println("\n=== Iniciant la Generació de Codi Intermedi ===");
+                    GeneradorC3A generador = new GeneradorC3A();
+                    ProgramaC3A programaC3A = generador.generar(ast, semantic.getTaulaSimbols());
+                    programaC3A.exportarC3A(fitxerSortidaC3A);
+                    programaC3A.exportarTaules(fitxerSortidaTaules);
+                    System.out.println("=== Fi de la Generació de Codi Intermedi ===");
+                    System.out.println("Codi intermedi (C3@) generat: " + fitxerSortidaC3A);
+                    System.out.println("Taules TP/TV actualitzades amb temporals i desplaçaments: " + fitxerSortidaTaules);
+                } else {
+                    System.out.println("\nS'omet la generació de codi intermedi perquè s'han detectat errors semàntics.");
+                }
+            } else if (gestorErrors.teErrors()) {
+                System.out.println("\nS'omet l'anàlisi semàntic perquè s'han detectat errors lèxics o sintàctics previs.");
+            }
+
 // ----------------------------- Gestió i generació del fitxer d'errors -----------------------------------
             if (gestorErrors.teErrors()) {
                 System.err.println("\nS'han detectat " + gestorErrors.numErrors() + " error(s) de compilació:");
@@ -141,7 +169,7 @@ public class Compilador {
                 gestorErrors.generarFitxerErrors(fitxerSortidaErrors);
                 System.err.println("Fitxer d'errors generat: " + fitxerSortidaErrors);
             } else {
-                System.out.println("\nAnàlisi completat: no s'ha detectat cap error lèxic ni sintàctic.");
+                System.out.println("\nCompilació completada fins a Codi Intermedi (C3@): no s'ha detectat cap error.");
             }
 
         } catch (Exception e) {

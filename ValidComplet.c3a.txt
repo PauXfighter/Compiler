@@ -1,0 +1,297 @@
+=== CODI INTERMEDI DE TRES ADRECES (C3@) ===
+
+p_main: skip
+    pmb main
+    t0 = 10 - 3
+    v0 = t0
+    v1 = -1
+    v2 = 'A'
+    v3 = "Hola, món!"
+    param_s 4
+    t1 = call list_new
+    param_s t1
+    param_s 1
+    call list_append
+    param_s t1
+    param_s 2
+    call list_append
+    param_s t1
+    param_s 3
+    call list_append
+    param_s t1
+    param_s 4
+    call list_append
+    param_s t1
+    param_s 5
+    call list_append
+    v4 = t1
+    param_s 4
+    t2 = call list_new
+    v5 = t2
+    param_s 4
+    t3 = call list_new
+    param_s 4
+    t4 = call list_new
+    param_s t4
+    param_s 1
+    call list_append
+    param_s t4
+    param_s 2
+    call list_append
+    param_s t3
+    param_s t4
+    call list_append
+    param_s 4
+    t5 = call list_new
+    param_s t5
+    param_s 3
+    call list_append
+    param_s t5
+    param_s 4
+    call list_append
+    param_s t3
+    param_s t5
+    call list_append
+    param_s 4
+    t6 = call list_new
+    param_s t6
+    param_s 5
+    call list_append
+    param_s t6
+    param_s 6
+    call list_append
+    param_s t3
+    param_s t6
+    call list_append
+    v6 = t3
+    param_s 4
+    t7 = call list_new
+    param_s 4
+    t8 = call list_new
+    param_s 4
+    t9 = call list_new
+    param_s t9
+    param_s 1
+    call list_append
+    param_s t9
+    param_s 2
+    call list_append
+    param_s t8
+    param_s t9
+    call list_append
+    param_s 4
+    t10 = call list_new
+    param_s t8
+    param_s t10
+    call list_append
+    param_s t7
+    param_s t8
+    call list_append
+    param_s 4
+    t11 = call list_new
+    param_s 4
+    t12 = call list_new
+    param_s t12
+    param_s 3
+    call list_append
+    param_s t11
+    param_s t12
+    call list_append
+    param_s t7
+    param_s t11
+    call list_append
+    v7 = t7
+    if v0 > 5 goto e0
+    goto e2
+e0: skip
+    param_s "Introdueix un enter: "
+    call print_str
+    t13 = call read_int
+    v8 = t13
+    param_s "Has escrit: "
+    call print_str
+    param_s v8
+    call print_int
+    call print_ln
+    goto e1
+e2: skip
+    param_s "x no és major que 5"
+    call print_str
+    call print_ln
+e1: skip
+    v9 = 0
+e3: skip
+    if v1 == -1 goto e4
+    goto e6
+e6: skip
+    if v9 == 40 goto e4
+    goto e5
+e4: skip
+    param_s "Dins del bucle iteratiu"
+    call print_str
+    call print_ln
+    t14 = v9 + 1
+    v9 = t14
+    if v9 >= 3 goto e7
+    goto e8
+e7: skip
+    v1 = 0
+e8: skip
+    goto e3
+e5: skip
+    param_s v4
+    t15 = call list_len
+    t16 = 0
+e9: skip
+    if t16 < t15 goto e10
+    goto e11
+e10: skip
+    v10 = v4[t16]
+    param_s "Element: "
+    call print_str
+    param_s v10
+    call print_int
+    call print_ln
+    t17 = t16 + 1
+    t16 = t17
+    goto e9
+e11: skip
+    param_s v4
+    param_s 6
+    call list_append
+    v4[2] = 10
+    t18 = v6[1]
+    t18[1] = 20
+    param_s 4
+    t19 = call list_new
+    param_s t19
+    param_s 7
+    call list_append
+    param_s t19
+    param_s 8
+    call list_append
+    param_s v6
+    param_s t19
+    call list_append
+    t20 = v7[0]
+    t21 = t20[0]
+    param_s t21
+    param_s 9
+    call list_append
+    param_s "Mida de la llista: "
+    call print_str
+    param_s v4
+    t22 = call list_len
+    param_s t22
+    call print_int
+    call print_ln
+    param_s "Mida de la primera fila: "
+    call print_str
+    t23 = v6[0]
+    param_s t23
+    t24 = call list_len
+    param_s t24
+    call print_int
+    call print_ln
+    param_s 3
+    param_s 4
+    t25 = call helper
+    v11 = t25
+    param_s "Resultat de helper: "
+    call print_str
+    param_s v11
+    call print_int
+    call print_ln
+    param_s "Factorial de 5: "
+    call print_str
+    param_s 5
+    t26 = call factorial
+    param_s t26
+    call print_int
+    call print_ln
+    param_s v4
+    param_s 7
+    call afegeixDoble
+    t27 = v0 - 1
+    v0 = t27
+    t28 = v0 - 1
+    v0 = t28
+    if v11 != 0 goto e14
+    goto e13
+e14: skip
+    if v1 != 0 goto e13
+    goto e12
+e12: skip
+    param_s "Residu: "
+    call print_str
+    t29 = v11 % 3
+    param_s t29
+    call print_int
+    param_s " Quocient: "
+    call print_str
+    t30 = v11 / 3
+    param_s t30
+    call print_int
+    call print_ln
+e13: skip
+    param_s "Constant: "
+    call print_str
+    param_s v2
+    call print_char
+    param_s " "
+    call print_str
+    param_s v3
+    call print_str
+    call print_ln
+    param_s "Ell va dir \"hola\"\tfi"
+    call print_str
+    call print_ln
+    rtn main
+p_helper: skip
+    pmb helper
+    t31 = v12 + v13
+    v14 = t31
+    t32 = v14 + 1
+    v14 = t32
+    t33 = v14 + v13
+    v14 = t33
+    t34 = v14 - 1
+    v14 = t34
+    if v14 > 20 goto e18
+    goto e17
+e18: skip
+    if v14 < 30 goto e15
+    goto e17
+e15: skip
+    param_s "La suma és entre 20 i 30"
+    call print_str
+    call print_ln
+    goto e16
+e17: skip
+    param_s "La suma no pertany a l'interval (20, 30)"
+    call print_str
+    call print_ln
+e16: skip
+    rtn helper, v14
+p_factorial: skip
+    pmb factorial
+    if v15 <= 1 goto e19
+    goto e20
+e19: skip
+    rtn factorial, 1
+e20: skip
+    t35 = v15 - 1
+    param_s t35
+    t36 = call factorial
+    t37 = v15 * t36
+    rtn factorial, t37
+p_afegeixDoble: skip
+    pmb afegeixDoble
+    param_s v16
+    param_s v17
+    call list_append
+    t38 = v17 * 2
+    param_s v16
+    param_s t38
+    call list_append
+    rtn afegeixDoble
